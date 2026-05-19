@@ -136,15 +136,13 @@ body {
 }
 .bamboo-left {
     left: 0;
-    width: 35vw;
+    width: 50vw;
     min-width: 300px;
-    max-width: 500px;
 }
 .bamboo-right {
     right: 0;
-    width: 25vw;
+    width: 50vw;
     min-width: 200px;
-    max-width: 400px;
 }
 .bamboo-bg img {
     width: 100%;
