@@ -11,23 +11,8 @@ var conversationHistory = [];
 // ============================
 // API KEY MANAGEMENT
 // ============================
-function toggleSettings() {
-    var panel = document.getElementById('settingsPanel');
-    panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
-    var saved = localStorage.getItem('gemini_api_key');
-    if (saved) document.getElementById('apiKeyInput').value = saved;
-}
-
-function saveApiKey() {
-    var key = document.getElementById('apiKeyInput').value.trim();
-    if (!key) return;
-    localStorage.setItem('gemini_api_key', key);
-    document.getElementById('settingsPanel').style.display = 'none';
-    addMasterMessage('Hảo! Chìa khóa đã được lưu giữ. 🎉 Giờ đây, hiền đệ cứ gửi bài viết tiếng Trung, ta sẽ chấm ngay!');
-}
-
 function getApiKey() {
-    return localStorage.getItem('gemini_api_key');
+    return 'AIzaSyDlYE5g0oYsPlExvIgb-cOH8Oiii-gsYzA'; // Hardcoded API Key
 }
 
 // ============================
@@ -105,8 +90,7 @@ async function sendMessage() {
 
     var apiKey = getApiKey();
     if (!apiKey) {
-        toggleSettings();
-        addMasterMessage('Hiền đệ ơi, cần nhập API Key trước đã! 🔑 Hãy dán Gemini API Key vào ô phía trên.');
+        addMasterMessage('Lỗi hệ thống: Chưa cấu hình API Key.');
         return;
     }
 
@@ -216,10 +200,6 @@ function formatMarkdown(text) {
 window.addEventListener('load', function() {
     var statusEl = document.getElementById('headerStatus');
     if (statusEl) {
-        if (getApiKey()) {
-            statusEl.textContent = '🟢 Sư Phụ đang sẵn sàng';
-        } else {
-            statusEl.textContent = '🔴 Chưa có API Key';
-        }
+        statusEl.textContent = '🟢 Sư Phụ đang sẵn sàng';
     }
 });
